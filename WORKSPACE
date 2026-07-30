@@ -15,11 +15,12 @@ python_register_toolchains("//builders/bazel")
 
 http_archive(
     name = "google_privacysandbox_servers_common",
-    # commit 3c9816c 2025-02-14
-    sha256 = "404abe9a8a1e269ef4f820937faac0815bf40bceefb07a87063e6732b86058a8",
-    strip_prefix = "data-plane-shared-libraries-3c9816cddcdf4744b9bde85b9e1d44c6cef25ec8",
+    # datakaveri/depa-data-plane-shared-libraries @ 5e61d3c (branch rebase-2619bb40).
+    # Same KMS-capable data-plane the B&A gcp_cicd images use, so KV converges onto one shared data-plane.
+    sha256 = "7b3febdd2fc133936ccadcc2c9d7662c852e057f4aa0856d4fae5244163cb45a",
+    strip_prefix = "depa-data-plane-shared-libraries-5e61d3c5863f8fa2ca37eb61a1f1eb6ff837ca72",
     urls = [
-        "https://github.com/privacysandbox/data-plane-shared-libraries/archive/3c9816cddcdf4744b9bde85b9e1d44c6cef25ec8.zip",
+        "https://github.com/datakaveri/depa-data-plane-shared-libraries/archive/5e61d3c5863f8fa2ca37eb61a1f1eb6ff837ca72.zip",
     ],
 )
 
