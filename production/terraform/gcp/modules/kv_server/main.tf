@@ -60,6 +60,7 @@ module "autoscaling" {
   tee_impersonate_service_accounts      = var.tee_impersonate_service_accounts
   shard_num                             = count.index
   enable_external_traffic               = var.enable_external_traffic
+  kms_unwrap_url                        = var.kms_unwrap_url
 }
 
 module "metrics_collector_autoscaling" {

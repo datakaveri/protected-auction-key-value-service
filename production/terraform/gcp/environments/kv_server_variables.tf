@@ -284,6 +284,12 @@ variable "tee_impersonate_service_accounts" {
   description = "Tee can impersonate these service accounts. Necessary for coordinators."
 }
 
+variable "kms_unwrap_url" {
+  description = "iSPIRT/DEPA custom KMS unwrap endpoint (e.g. https://p3dx-kms.iudx.org.in/app/unwrapKey?fmt=tink); injected as container env var KMS_UNWRAP_URL."
+  type        = string
+  default     = ""
+}
+
 variable "use_existing_vpc" {
   description = "Whether to use existing vpc network."
   type        = bool

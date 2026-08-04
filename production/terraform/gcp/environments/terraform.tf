@@ -20,12 +20,12 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = "5.0.0"
+      version = "5.36.0" # iSPIRT/DEPA: >= 5.34 needed for confidential_instance_type = "TDX"
     }
 
     google-beta = {
       source  = "hashicorp/google-beta"
-      version = "5.12.0"
+      version = "5.36.0" # iSPIRT/DEPA: TDX support
     }
   }
 }

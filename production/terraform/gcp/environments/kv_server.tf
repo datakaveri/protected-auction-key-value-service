@@ -68,6 +68,7 @@ module "kv_server" {
   existing_service_mesh                 = var.existing_service_mesh
   service_mesh_address                  = var.service_mesh_address
   enable_external_traffic               = var.enable_external_traffic
+  kms_unwrap_url                        = var.kms_unwrap_url
 
   parameters = {
     data-bucket-id                               = var.data_bucket_id

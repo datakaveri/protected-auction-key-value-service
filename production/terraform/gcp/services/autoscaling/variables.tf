@@ -116,3 +116,9 @@ variable "enable_external_traffic" {
   default     = true
   type        = bool
 }
+
+variable "kms_unwrap_url" {
+  description = "iSPIRT/DEPA custom KMS unwrap endpoint; injected as container env var KMS_UNWRAP_URL (read via getenv by the data-plane unwrap client)."
+  type        = string
+  default     = ""
+}

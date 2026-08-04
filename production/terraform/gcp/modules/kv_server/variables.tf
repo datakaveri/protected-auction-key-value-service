@@ -151,6 +151,12 @@ variable "tee_impersonate_service_accounts" {
   description = "Tee can impersonate these service accounts. Necessary for coordinators."
 }
 
+variable "kms_unwrap_url" {
+  description = "iSPIRT/DEPA custom KMS unwrap endpoint; injected as container env var KMS_UNWRAP_URL."
+  type        = string
+  default     = ""
+}
+
 variable "num_shards" {
   description = "Number of shards."
   type        = number

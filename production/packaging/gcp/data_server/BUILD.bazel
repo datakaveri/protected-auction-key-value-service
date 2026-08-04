@@ -106,7 +106,12 @@ oci_image(
         "50100/tcp",
         "51052/tcp",
     ],
-    labels = {"tee.launch_policy.log_redirect": "debugonly"},
+    labels = {
+        "tee.launch_policy.log_redirect": "debugonly",
+        # iSPIRT/DEPA: allow terraform to inject the custom KMS unwrap endpoint via
+        # tee-env-KMS_UNWRAP_URL (the data-plane unwrap client reads it via getenv).
+        "tee.launch_policy.allow_env_override": "KMS_UNWRAP_URL",
+    },
     tars = [
         ":server_binaries_tar",
         ":envoy_binary_tar",

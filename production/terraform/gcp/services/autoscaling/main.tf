@@ -33,7 +33,7 @@ resource "google_compute_instance_template" "kv_server" {
     auto_delete = true
     boot        = true
     device_name = "persistent-disk-0"
-    disk_type   = "pd-standard"
+    disk_type   = "pd-balanced" # iSPIRT/DEPA: C3 (TDX) rejects pd-standard
     interface   = "NVME"
     mode        = "READ_WRITE"
     type        = "PERSISTENT"
@@ -56,6 +56,9 @@ resource "google_compute_instance_template" "kv_server" {
     tee-container-log-redirect       = var.use_confidential_space_debug_image ? true : false
     tee-impersonate-service-accounts = "${var.tee_impersonate_service_accounts}"
     environment                      = var.environment
+    # iSPIRT/DEPA: the data-plane unwrap client reads KMS_UNWRAP_URL via getenv();
+    # tee-env-* metadata becomes a container env var inside Confidential Space.
+    tee-env-KMS_UNWRAP_URL = var.kms_unwrap_url
   }
 
   service_account {
@@ -70,8 +73,8 @@ resource "google_compute_instance_template" "kv_server" {
   }
 
   confidential_instance_config {
-    # Option unsupported by terraform 5.0
-    # confidential_instance_type  = "SEV"
+    # iSPIRT/DEPA: Intel TDX (requires google-beta provider >= 5.12 / google >= 5.34)
+    confidential_instance_type  = "TDX"
     enable_confidential_compute = true
   }
 
