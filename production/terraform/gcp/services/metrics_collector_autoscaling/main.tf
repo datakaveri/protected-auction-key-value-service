@@ -36,7 +36,7 @@ resource "google_compute_instance_template" "collector" {
     device_name  = "persistent-disk-0"
     disk_type    = "pd-standard"
     mode         = "READ_WRITE"
-    source_image = "debian-cloud/debian-11"
+    source_image = "debian-cloud/debian-12" # debian-11 family was removed (EOL)
     type         = "PERSISTENT"
   }
 
